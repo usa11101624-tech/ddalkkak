@@ -3,244 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>2026 AI AUTOMATION INDEX</title>
+  <title>INDEX 2026 · AI AUTOMATION LAB</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card-bg: rgba(18, 19, 23, 0.7);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-hover: rgba(255, 255, 255, 0.16);
-      --text-main: #f4f4f5;
-      --text-sub: #a1a1aa;
-      --text-dim: #52525b;
-      --aura-peach: rgba(255, 160, 130, 0.18);
-      --aura-mint: rgba(130, 230, 205, 0.15);
-      --aura-blue: rgba(140, 170, 255, 0.12);
-      --accent: #d4e899;
+      --bg: #0b0c0f;
+      --ink: #f4f4f6;
+      --ink-sub: #a1a4ad;
+      --ink-dim: #666973;
+      --line: rgba(255, 255, 255, 0.1);
+      --mint: #8edbc2;
+      --peach: #f3aa92;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       background: var(--bg);
-      color: var(--text-main);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
       line-height: 1.5;
-      overflow-x: hidden;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Ambient Grain Blur Backdrop */
-    .bg-canvas {
+    .aura-bg {
       position: fixed;
       inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(243, 170, 146, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 24%, rgba(138, 222, 195, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 22% 85%, rgba(145, 178, 245, 0.18) 0%, transparent 50%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 4px 4px;
+      opacity: 0.55;
+    }
+
+    .arc-line {
+      position: fixed;
+      top: -120px;
+      left: -60px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
     }
 
-    .blob-1 {
-      position: absolute;
-      top: -10%;
-      left: 15%;
-      width: 460px;
-      height: 460px;
-      background: radial-gradient(circle, var(--aura-peach) 0%, transparent 70%);
-      filter: blur(90px);
-    }
-
-    .blob-2 {
-      position: absolute;
-      top: 30%;
-      right: -8%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, var(--aura-mint) 0%, transparent 70%);
-      filter: blur(100px);
-    }
-
-    .blob-3 {
-      position: absolute;
-      bottom: -10%;
-      left: 20%;
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, var(--aura-blue) 0%, transparent 70%);
-      filter: blur(100px);
-    }
-
-    .noise-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 20px 20px;
-      opacity: 0.8;
-    }
-
-    .container {
+    .wrap {
       position: relative;
       z-index: 1;
-      max-width: 580px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: 44px 20px calc(52px + env(safe-area-inset-bottom));
+      padding: 24px 18px calc(44px + env(safe-area-inset-bottom));
     }
 
-    /* Minimal Editorial Header */
-    .header-poster {
-      margin-bottom: 34px;
-    }
-
-    .meta-line {
+    .top-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-dim);
       font-family: 'JetBrains Mono', monospace;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 26px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
     }
 
-    .title-display {
-      font-size: 30px;
+    .hero-head {
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: 26px;
       font-weight: 300;
-      letter-spacing: -0.04em;
-      line-height: 1.25;
-      margin: 0 0 12px 0;
+      letter-spacing: -0.035em;
+      line-height: 1.28;
+      margin-bottom: 10px;
     }
 
-    .title-display strong {
+    .hero-title strong {
       font-weight: 600;
       color: #ffffff;
     }
 
-    .desc-lead {
-      font-size: 14px;
-      color: var(--text-sub);
-      margin: 0;
-      font-weight: 400;
-      line-height: 1.6;
-      letter-spacing: -0.015em;
+    .hero-sub {
+      font-size: 13px;
+      color: var(--ink-sub);
+      line-height: 1.55;
     }
 
-    /* Minimal Glass Card */
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    .card {
+      background: rgba(20, 21, 26, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      margin-bottom: 12px;
     }
 
-    /* Segment Indicator */
     .progress-bar {
       display: flex;
       gap: 6px;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
 
-    .progress-segment {
+    .progress-seg {
       flex: 1;
       height: 2px;
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background 0.3s ease;
+      transition: background 0.25s ease;
     }
 
-    .progress-segment.active {
-      background: #f4f4f5;
+    .progress-seg.active {
+      background: var(--mint);
     }
 
-    .q-step {
+    .eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.12em;
-      color: var(--text-dim);
-      margin-bottom: 8px;
+      color: var(--mint);
+      margin-bottom: 6px;
     }
 
-    .q-heading {
+    .q-title {
       font-size: 18px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: -0.025em;
-      margin: 0 0 22px 0;
-      line-height: 1.4;
-      color: #ffffff;
+      line-height: 1.38;
+      margin-bottom: 16px;
     }
 
-    /* Clean Minimal Option List */
-    .tiles {
+    .opt-list {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .tile-btn {
+    .opt-btn {
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 16px 18px;
-      color: var(--text-main);
+      padding: 14px 15px;
+      color: var(--ink);
       cursor: pointer;
-      transition: all 0.18s ease;
       display: flex;
+      gap: 12px;
       align-items: flex-start;
-      gap: 14px;
+      transition: all 0.16s ease;
     }
 
-    .tile-btn:hover {
-      background: rgba(255, 255, 255, 0.055);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
-    .tile-btn:active {
-      transform: translateY(0);
-      background: rgba(255, 255, 255, 0.035);
+    .opt-btn:active {
+      transform: scale(0.99);
     }
 
-    .tile-num {
+    .opt-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-dim);
-      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      color: var(--ink-dim);
       padding-top: 2px;
       flex-shrink: 0;
     }
 
-    .tile-btn:hover .tile-num {
-      color: var(--text-main);
-    }
-
-    .tile-content {
-      flex: 1;
-    }
-
-    .tile-title {
-      font-size: 14.5px;
+    .opt-main {
+      display: block;
+      font-size: 14px;
       font-weight: 500;
-      display: block;
-      margin-bottom: 3px;
       letter-spacing: -0.015em;
-      color: #ffffff;
+      margin-bottom: 2px;
     }
 
-    .tile-desc {
-      font-size: 12px;
-      color: var(--text-sub);
+    .opt-sub {
       display: block;
-      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--ink-sub);
       line-height: 1.4;
     }
 
@@ -249,399 +209,387 @@
     }
 
     /* Result View */
-    .result-badge {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .result-title {
-      font-size: 24px;
+    .res-h {
+      font-size: 21px;
       font-weight: 600;
       letter-spacing: -0.03em;
-      margin: 0 0 8px 0;
       line-height: 1.3;
-      color: #ffffff;
+      margin-bottom: 6px;
     }
 
-    .result-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin: 0 0 22px 0;
-      line-height: 1.6;
+    .res-p {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.55;
+      margin-bottom: 16px;
     }
 
-    .kpi-row {
+    .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .kpi-box {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 16px;
+    .kpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
     }
 
-    .kpi-name {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+    .kpi-l {
       font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--ink-sub);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
     }
 
-    .kpi-num {
+    .kpi-v {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 24px;
-      font-weight: 600;
-      color: #ffffff;
-      letter-spacing: -0.02em;
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .kpi-num span {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--text-sub);
-      margin-left: 3px;
+    .kpi-v span {
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 2px;
+      color: var(--ink-sub);
     }
 
-    /* Workflows list */
-    .section-label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
+    .suite-label {
       font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      padding-bottom: 10px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      padding-bottom: 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .workflow-item {
+    .wf-item {
       display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       align-items: flex-start;
     }
 
-    .workflow-item:last-child {
+    .wf-item:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
 
     .wf-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-dim);
+      font-size: 10.5px;
+      color: var(--ink-dim);
       padding-top: 2px;
       flex-shrink: 0;
     }
 
     .wf-name {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       margin-bottom: 2px;
-      color: #ffffff;
     }
 
     .wf-detail {
-      font-size: 12px;
-      color: var(--text-sub);
+      font-size: 11.5px;
+      color: var(--ink-sub);
       line-height: 1.45;
     }
 
-    /* Editorial Launch Card (Final Pitch) */
-    .launch-card {
-      margin-top: 26px;
-      background: linear-gradient(180deg, rgba(24, 25, 31, 0.85) 0%, rgba(14, 15, 18, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
+    /* Privacy & Safety Block */
+    .shield-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(20, 21, 26, 0.58);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
-    .launch-tag {
+    .shield-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .shield-desc {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      line-height: 1.45;
+    }
+
+    /* Final 90선 Offer Card */
+    .offer-card {
+      background: rgba(24, 26, 32, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .offer-body {
+      padding: 20px 18px 18px;
+    }
+
+    .pill-tag {
       display: inline-block;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      color: var(--text-sub);
-      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
       font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ink-sub);
       margin-bottom: 10px;
     }
 
-    .launch-title {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 6px 0;
-      color: #ffffff;
+    .offer-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
     }
 
-    .launch-sub {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin: 0 0 20px 0;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
+    .offer-sub {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
     }
 
-    .gallery-row {
+    .price-box {
       display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin: 20px 0 24px 0;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 8px;
     }
 
-    .mockup-item {
-      width: 140px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    .price-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--peach);
     }
 
-    .mockup-item.shift-left {
-      transform: rotate(-2.5deg);
-    }
-
-    .mockup-item.shift-right {
-      transform: rotate(2.5deg);
-    }
-
-    .mockup-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .price-strip {
+    .price-nums {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(0, 0, 0, 0.45);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      margin-bottom: 10px;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    .price-left {
-      font-size: 11px;
-      color: var(--text-dim);
+    .old-p {
       font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.08em;
-    }
-
-    .price-right {
-      text-align: right;
-    }
-
-    .price-regular {
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--ink-dim);
       text-decoration: line-through;
-      margin-right: 6px;
-      font-family: 'JetBrains Mono', monospace;
     }
 
-    .price-offer {
-      font-size: 17px;
-      font-weight: 700;
+    .new-p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
       color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
     }
 
-    .code-row {
+    .code-btn {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--text-sub);
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .code-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 8px;
-      border-radius: 5px;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .cta-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      background: #ffffff;
-      color: #09090b;
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 15px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
       border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .code-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .code-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #0b0c0f;
+      background: var(--peach);
+      padding: 3px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .code-pill.copied {
+      background: var(--mint);
+    }
+
+    .pay-tip {
+      font-size: 11px;
+      color: var(--ink-dim);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      color: #0b0c0f;
       text-decoration: none;
-      letter-spacing: -0.01em;
-      transition: all 0.2s ease;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
     }
 
-    .cta-button:hover {
-      background: #e4e4e7;
-    }
-
-    .btn-restart {
+    .retry-btn {
+      display: block;
       width: 100%;
       background: transparent;
       border: none;
-      color: var(--text-dim);
-      font-size: 12px;
-      padding: 12px;
-      cursor: pointer;
-      margin-top: 6px;
+      color: var(--ink-dim);
       font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.05em;
+      font-size: 11px;
+      padding: 12px 0 2px;
+      cursor: pointer;
     }
 
-    .btn-restart:hover {
-      color: var(--text-sub);
+    .offer-footer {
+      background: #050507;
+      color: var(--ink-dim);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
     }
   </style>
 </head>
 <body>
-  <div class="bg-canvas">
-    <div class="blob-1"></div>
-    <div class="blob-2"></div>
-    <div class="blob-3"></div>
-    <div class="noise-grid"></div>
-  </div>
+  <div class="aura-bg"></div>
+  <div class="grain"></div>
+  <div class="arc-line"></div>
 
-  <div class="container">
-    <header class="header-poster">
-      <div class="meta-line">
-        <span>INDEX 2026</span>
-        <span>+</span>
-        <span>AUTOMATION LAB</span>
-      </div>
-      <h1 class="title-display">
-        내 반복 업무,<br>
-        <strong>몇 시간이나 줄일 수 있을까?</strong>
-      </h1>
-      <p class="desc-lead">
-        매일 루틴처럼 반복되는 검색·글쓰기·신청 작업.<br>
-        3가지 선택으로 당신의 절약 가능 시간과 최적 워크플로우를 진단합니다.
-      </p>
-    </header>
+  <div class="wrap">
+    <div class="top-meta">
+      <span>+ INDEX 2026</span>
+      <span>DARK EDITION</span>
+      <span>AI LAB +</span>
+    </div>
+
+    <div class="hero-head" id="heroHead">
+      <h1 class="hero-title">내 반복 업무,<br><strong>몇 시간이나 줄일 수 있을까?</strong></h1>
+      <p class="hero-sub">매일 반복되는 검색·글쓰기·신청 작업. 3가지 선택으로 월 절약 시간과 맞춤 자동화 구성을 진단합니다.</p>
+    </div>
 
     <!-- Quiz View -->
-    <div id="quizView" class="glass-card">
+    <div id="quizView" class="card">
       <div class="progress-bar">
-        <div class="progress-segment active" id="p1"></div>
-        <div class="progress-segment" id="p2"></div>
-        <div class="progress-segment" id="p3"></div>
+        <div class="progress-seg active" id="p1"></div>
+        <div class="progress-seg" id="p2"></div>
+        <div class="progress-seg" id="p3"></div>
       </div>
 
-      <!-- Question 1 -->
       <div id="q1">
-        <div class="q-step">PHASE 01 / 03</div>
-        <h2 class="q-heading">가장 먼저 자동화로 덜어내고 싶은 업무는?</h2>
-        <div class="tiles">
-          <button class="tile-btn" data-q="1" data-val="sns">
-            <span class="tile-num">01</span>
-            <span class="tile-content">
-              <span class="tile-title">SNS · 블로그 · 콘텐츠 발행</span>
-              <span class="tile-desc">피드 분석, 포스팅 초안 작성, 채널 홍보 자동화</span>
+        <div class="eyebrow">PHASE 01 / 03</div>
+        <h2 class="q-title">가장 먼저 자동화로 덜어내고 싶은 업무는?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="1" data-val="sns">
+            <span class="opt-num">01</span>
+            <span>
+              <span class="opt-main">SNS · 블로그 · 콘텐츠 발행</span>
+              <span class="opt-sub">피드 분석, 포스팅 초안 작성, 채널 홍보 자동화</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="1" data-val="seller">
-            <span class="tile-num">02</span>
-            <span class="tile-content">
-              <span class="tile-title">상품 소싱 · B2B 거래처 발굴</span>
-              <span class="tile-desc">제조·도매처 공급가 문의, 위탁 판매자 모집 및 리스트업</span>
+          <button class="opt-btn" data-q="1" data-val="seller">
+            <span class="opt-num">02</span>
+            <span>
+              <span class="opt-main">상품 소싱 · B2B 거래처 발굴</span>
+              <span class="opt-sub">제조·도매처 공급가 문의, 위탁 판매자 모집</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="1" data-val="side">
-            <span class="tile-num">03</span>
-            <span class="tile-content">
-              <span class="tile-title">부수입 · 이벤트 & 체험단 모니터링</span>
-              <span class="tile-desc">공공기관 기프티콘 설문, 쇼핑 체험단 실시간 추적 신청</span>
+          <button class="opt-btn" data-q="1" data-val="side">
+            <span class="opt-num">03</span>
+            <span>
+              <span class="opt-main">부수입 · 이벤트 &amp; 체험단 모니터링</span>
+              <span class="opt-sub">공공기관 기프티콘 설문, 쇼핑 체험단 신청</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="1" data-val="all">
-            <span class="tile-num">04</span>
-            <span class="tile-content">
-              <span class="tile-title">업무 전반의 모든 반복 프로세스</span>
-              <span class="tile-desc">유입부터 제안, 소싱, 일상 부수입까지 원스톱 자동화</span>
+          <button class="opt-btn" data-q="1" data-val="all">
+            <span class="opt-num">04</span>
+            <span>
+              <span class="opt-main">업무 전반의 모든 반복 프로세스</span>
+              <span class="opt-sub">유입부터 소싱, 일상 부수입까지 한 번에 자동화</span>
             </span>
           </button>
         </div>
       </div>
 
-      <!-- Question 2 -->
       <div id="q2" class="hidden">
-        <div class="q-step">PHASE 02 / 03</div>
-        <h2 class="q-heading">단순 작업에 쏟는 하루 평균 소요 시간은?</h2>
-        <div class="tiles">
-          <button class="tile-btn" data-q="2" data-val="30">
-            <span class="tile-num">01</span>
-            <span class="tile-content">
-              <span class="tile-title">하루 약 30분 내외</span>
-              <span class="tile-desc">틈틈이 처리하지만 은근한 집중력 분산 발생</span>
+        <div class="eyebrow">PHASE 02 / 03</div>
+        <h2 class="q-title">단순 작업에 쏟는 하루 평균 소요 시간은?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="2" data-val="30">
+            <span class="opt-num">01</span>
+            <span>
+              <span class="opt-main">하루 약 30분 내외</span>
+              <span class="opt-sub">틈틈이 처리하지만 은근히 신경 쓰이는 작업</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="2" data-val="90">
-            <span class="tile-num">02</span>
-            <span class="tile-content">
-              <span class="tile-title">하루 1시간 ~ 2시간</span>
-              <span class="tile-desc">퇴근 후나 주요 일과 중 상당 부분을 단순 작업에 소비</span>
+          <button class="opt-btn" data-q="2" data-val="90">
+            <span class="opt-num">02</span>
+            <span>
+              <span class="opt-main">하루 1시간 ~ 2시간</span>
+              <span class="opt-sub">일과 중 상당 시간을 반복 작업에 소비</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="2" data-val="180">
-            <span class="tile-num">03</span>
-            <span class="tile-content">
-              <span class="tile-title">하루 3시간 이상</span>
-              <span class="tile-desc">반복 노동으로 인해 정작 본질적인 기획·성장에 집중 불가</span>
+          <button class="opt-btn" data-q="2" data-val="180">
+            <span class="opt-num">03</span>
+            <span>
+              <span class="opt-main">하루 3시간 이상</span>
+              <span class="opt-sub">단순 작업 때문에 본질적인 기획에 집중 불가</span>
             </span>
           </button>
         </div>
       </div>
 
-      <!-- Question 3 -->
       <div id="q3" class="hidden">
-        <div class="q-step">PHASE 03 / 03</div>
-        <h2 class="q-heading">지금까지 자동화를 미루게 된 가장 큰 이유는?</h2>
-        <div class="tiles">
-          <button class="tile-btn" data-q="3" data-val="prompt">
-            <span class="tile-num">01</span>
-            <span class="tile-content">
-              <span class="tile-title">제대로 된 프롬프트 작성이 어려워서</span>
-              <span class="tile-desc">매번 원하는 톤과 형식대로 결과가 나오지 않음</span>
+        <div class="eyebrow">PHASE 03 / 03</div>
+        <h2 class="q-title">지금까지 자동화를 미루게 된 가장 큰 이유는?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="3" data-val="prompt">
+            <span class="opt-num">01</span>
+            <span>
+              <span class="opt-main">제대로 된 프롬프트 작성이 어려워서</span>
+              <span class="opt-sub">매번 원하는 톤과 형식대로 결과가 나오지 않음</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="3" data-val="safety">
-            <span class="tile-num">02</span>
-            <span class="tile-content">
-              <span class="tile-title">플랫폼 제재나 보안이 걱정돼서</span>
-              <span class="tile-desc">무리한 무단 자동화로 계정에 문제가 생길까 염려</span>
+          <button class="opt-btn" data-q="3" data-val="safety">
+            <span class="opt-num">02</span>
+            <span>
+              <span class="opt-main">플랫폼 제재나 보안이 걱정돼서</span>
+              <span class="opt-sub">무단 자동화로 계정에 문제가 생길까 염려</span>
             </span>
           </button>
-          <button class="tile-btn" data-q="3" data-val="source">
-            <span class="tile-num">03</span>
-            <span class="tile-content">
-              <span class="tile-title">믿을 만한 검증된 워크플로우가 없어서</span>
-              <span class="tile-desc">실무에서 실제로 쓰이는 검증된 케이스 부재</span>
+          <button class="opt-btn" data-q="3" data-val="source">
+            <span class="opt-num">03</span>
+            <span>
+              <span class="opt-main">믿을 만한 실전 예시가 없어서</span>
+              <span class="opt-sub">실무에서 바로 써먹는 검증된 명령어 부재</span>
             </span>
           </button>
         </div>
@@ -649,61 +597,71 @@
     </div>
 
     <!-- Result View -->
-    <div id="resultView" class="glass-card hidden">
-      <div class="result-badge">ANALYSIS REPORT</div>
-      <h2 class="result-title" id="resTitle">한 달 약 34시간을 아낄 수 있습니다</h2>
-      <p class="result-desc" id="resDesc"></p>
+    <div id="resultView" class="hidden">
+      <div class="card">
+        <div class="eyebrow">ANALYSIS REPORT</div>
+        <div class="res-h" id="resTitle">한 달 약 34시간의<br>반복 업무를 줄일 수 있어요</div>
+        <div class="res-p" id="resDesc"></div>
 
-      <div class="kpi-row">
-        <div class="kpi-box">
-          <div class="kpi-name">ESTIMATED TIME SAVED</div>
-          <div class="kpi-num" id="resHours">34<span>시간</span></div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-l">MONTHLY SAVED</div>
+            <div class="kpi-v" id="resHours">34<span>시간</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">TIME VALUE</div>
+            <div class="kpi-v" id="resMoney">51<span>만원</span></div>
+          </div>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-name">TIME VALUE (KRW)</div>
-          <div class="kpi-num" id="resMoney">51<span>만원</span></div>
+
+        <div class="suite-label">RECOMMENDED AUTOMATION</div>
+        <div id="resWorkflows"></div>
+      </div>
+
+      <div class="shield-card">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8edbc2" stroke-width="1.3" style="flex-shrink:0;margin-top:2px;">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          <circle cx="12" cy="16" r="1"/>
+        </svg>
+        <div>
+          <div class="shield-title">개인정보 · 계정 정지 안심 설계</div>
+          <div class="shield-desc">무단 자동 발행 없이 초안만 먼저 준비하고, 본인인증·결제 순간엔 자동으로 멈춰 내 계정을 지킵니다.</div>
         </div>
       </div>
 
-      <div class="section-label">RECOMMENDED AUTOMATION SUITE</div>
-      <div id="resWorkflows"></div>
+      <div class="offer-card">
+        <div class="offer-body">
+          <span class="pill-tag">KR EDITION · 90 PROMPTS</span>
+          <div class="offer-title">복붙 한 번으로 끝내는 《딸.깍.》 90선</div>
+          <div class="offer-sub">지금 내 진단에 딱 맞는 90가지 실전 자동화 명령어 모음</div>
 
-      <!-- Editorial Launch Card (Final Pitch) -->
-      <div class="launch-card">
-        <span class="launch-tag">AI WORKFLOW SERIES 2026</span>
-        <h3 class="launch-title">실전 자동화 워크플로우 아카이브</h3>
-        <p class="launch-sub">
-          초안 승인형 안전 설계와 90가지 실무 명령어가 담긴<br>
-          검증된 피클AI 자동화 컬렉션을 확인해 보세요.
-        </p>
-
-        <div class="gallery-row">
-          <div class="mockup-item shift-left">
-            <img src="mockup_click.jpg" alt="CLICK US Edition" />
+          <div class="price-box">
+            <span class="price-label">SPECIAL 50% OFF</span>
+            <div class="price-nums">
+              <span class="old-p">22,900원</span>
+              <span class="new-p">11,450원</span>
+            </div>
           </div>
-          <div class="mockup-item shift-right">
-            <img src="mockup_kachit.jpg" alt="KACHIT JP Edition" />
-          </div>
+
+          <button type="button" class="code-btn" id="copyBtn">
+            <span>할인코드 (누르면 바로 복사)</span>
+            <span class="code-pill" id="codePill">판도 · 복사하기</span>
+          </button>
+
+          <div class="pay-tip">결제창 [할인코드] 칸에 위 코드를 붙여넣으면 즉시 50% 적용돼요</div>
+
+          <a class="cta-btn" href="https://litt.ly/pando_md_official" target="_blank" rel="noopener">
+            할인코드 적용해서 90선 받기 →
+          </a>
+
+          <button type="button" class="retry-btn" id="retryBtn">[ 다시 진단하기 ]</button>
         </div>
-
-        <div class="price-strip">
-          <div class="price-left">SPECIAL 50% OFF</div>
-          <div class="price-right">
-            <span class="price-regular">22,900원</span>
-            <span class="price-offer">11,450원</span>
-          </div>
+        <div class="offer-footer">
+          <span>+</span>
+          <span>AI AGENT SERIES · 90 PROMPTS · 2026</span>
+          <span>+</span>
         </div>
-
-        <div class="code-row">
-          <span>프로모션 할인코드 (터치하여 복사)</span>
-          <span class="code-tag">판도</span>
-        </div>
-
-        <a class="cta-button" href="https://litt.ly/pando_md_official" target="_blank" rel="noopener">
-          전체 워크플로우 확인하기 →
-        </a>
-
-        <button class="btn-restart" id="retryBtn">[ ↺ 다시 진단하기 ]</button>
       </div>
     </div>
   </div>
@@ -713,57 +671,54 @@
 
     const PROFILES = {
       sns: {
-        title: "한 달 약 {hours}시간의 발행 리소스를 회수할 수 있습니다",
-        desc: "내 이전 글의 어조와 문장 구조를 학습한 AI가 피드 분석부터 초안·댓글 타깃까지 사전 준비해, 발행 전 승인만 거치도록 설계할 수 있습니다.",
-        workflows: [
-          { num: "01", name: "맞춤 어조 피드 자동 생성", detail: "기존 글 20편 분석 후 내 보이스로 1편 초안 및 타깃 댓글 준비" },
-          { num: "02", name: "블로그 포스팅 & 큐레이션", detail: "트렌드 키워드 추출부터 본문 초안 구성까지 원클릭 정렬" },
-          { num: "03", name: "공정위 규정 준수 제휴 홍보", detail: "필수 고지 문구 자동 삽입 및 상품 후기 셀링포인트 요약" }
+        title: "한 달 약 {hours}시간의<br>발행 리소스를 줄일 수 있어요",
+        desc: "내 기존 글의 어조와 문장 길이를 파악한 AI가 초안과 타깃 댓글까지 먼저 준비하고, 최종 승인만 누르는 구조입니다.",
+        items: [
+          { num: "01", name: "맞춤 어조 피드 자동 생성", detail: "기존 글 20편 분석 후 내 보이스로 새 글 초안·댓글 추천" },
+          { num: "02", name: "블로그 원문 자동 작성", detail: "내 말투 그대로 원문 초안 생성 및 중복 발행 방지" },
+          { num: "03", name: "쿠팡파트너스 안전 홍보", detail: "약관·공정위 문구 자동 체크 후 SNS 홍보 문구 제작" }
         ]
       },
       seller: {
-        title: "한 달 약 {hours}시간의 소싱 리소스를 회수할 수 있습니다",
-        desc: "7년 차 현직 MD의 프로세스를 기반으로, 제조사 직판 구분 및 단가표 요청, 위탁 셀러 컨택 메일 작성을 안전하게 대행합니다.",
-        workflows: [
-          { num: "01", name: "제조사 직판 공급처 필터링", detail: "중간 유통 마진을 뺀 1차 제조사 연락처 및 단가 수집" },
-          { num: "02", name: "위탁 판매자 타깃 제안", detail: "신뢰도 높은 협업 제안서 초안 및 자동 팔로업 루틴" },
-          { num: "03", name: "구매 전환 후기 분석", detail: "실제 구매자 리뷰 속 미충족 니즈 추출 및 상세페이지 보완" }
+        title: "한 달 약 {hours}시간의<br>소싱 업무를 줄일 수 있어요",
+        desc: "7년 차 현직 MD 실무 기준 그대로, 제조사 직판 구분과 단가표 문의, 위탁 셀러 발굴 초안을 자동으로 정리합니다.",
+        items: [
+          { num: "01", name: "위탁 공급업체 발굴 & 단가 문의", detail: "제조·도매처 연락처 확보 후 문의 메일 초안 준비" },
+          { num: "02", name: "위탁 판매 셀러 모집", detail: "신뢰도 높은 협업 제안서 초안 및 팔로업 관리" },
+          { num: "03", name: "구매 후기 기반 소구점 추출", detail: "실제 리뷰에서 구매 이유를 뽑아 홍보글로 전환" }
         ]
       },
       side: {
-        title: "한 달 약 {hours}시간의 탐색 시간을 회수할 수 있습니다",
-        desc: "놓치기 쉬운 공공기관 설문, 기프티콘 이벤트, 쇼핑 체험단을 실시간 감시해 본인인증 직전 단계까지 자동으로 챙겨줍니다.",
-        workflows: [
-          { num: "01", name: "공공기관 기프티콘 설문 필터", detail: "마감 임박 이벤트 및 당첨 확률 높은 프로모션 전수 탐색" },
-          { num: "02", name: "무료 체험단 신청 자동화", detail: "지원 동기 및 옵션 선택 초안을 규격에 맞춰 자동 작성" },
-          { num: "03", name: "개인정보 안심 잠금 모드", detail: "중요 인증 단계에서는 멈추고 안전하게 알림만 전달" }
+        title: "한 달 약 {hours}시간의<br>탐색 시간을 줄일 수 있어요",
+        desc: "매일 검색하던 기프티콘 설문과 쇼핑 체험단을 조건별로 먼저 훑어서 본인인증 직전 단계까지 챙겨 둡니다.",
+        items: [
+          { num: "01", name: "공공기관 기프티콘 설문 탐색", detail: "조회 전용 안심 모드로 마감 임박 이벤트만 선별" },
+          { num: "02", name: "무료 체험단 신청 자동 준비", detail: "지원서 초안을 맞추고 본인인증 순간에 안전 정지" },
+          { num: "03", name: "커뮤니티 정보 공유 · 관리", detail: "계정 보호 모드로 과도한 반복 없이 안전 운영" }
         ]
       },
       all: {
-        title: "한 달 약 {hours}시간의 총 반복 업무를 회수할 수 있습니다",
-        desc: "SNS 유입, 소싱 협업, 부수입 이벤트 전반에 걸친 9개 영역 워크플로우를 결합해 '1인 자동화 에이전트' 파이프라인을 구축할 수 있습니다.",
-        workflows: [
-          { num: "01", name: "트래픽 유입 자동화 (SNS·블로그)", detail: "자연스러운 어조로 피드 운영 및 링크 분리 안전 설계" },
-          { num: "02", name: "MD 실무형 소싱 & 거래처 컨택", detail: "제조사 단가 확인 및 위탁 파트너 B2B 메일링 루틴" },
-          { num: "03", name: "프로모션 & 체험단 인텔리전스", detail: "매일 쏟아지는 이벤트 자동 감시 및 조건별 즉시 정리" }
+        title: "한 달 약 {hours}시간의<br>반복 업무를 줄일 수 있어요",
+        desc: "내 기존 글과 업무 기준에 맞춰 AI가 초안·탐색을 먼저 끝내 두고, 최종 승인만 누르는 구조입니다.",
+        items: [
+          { num: "01", name: "SNS · 블로그 · 쿠파스 자동화", detail: "내 말투 유지 + 계정 보호 모드로 안전하게 초안 준비" },
+          { num: "02", name: "MD 실무형 소싱 & 거래처 컨택", detail: "공급처 단가 확인 및 위탁 파트너 제안 자동화" },
+          { num: "03", name: "기프티콘 설문 & 무료 체험단", detail: "놓치기 쉬운 부수입·이벤트 실시간 선별 정리" }
         ]
       }
     };
-
-    function updateProgress(step) {
-      document.getElementById("p1").classList.toggle("active", step >= 1);
-      document.getElementById("p2").classList.toggle("active", step >= 2);
-      document.getElementById("p3").classList.toggle("active", step >= 3);
-    }
 
     function showStep(step) {
       document.getElementById("q1").classList.toggle("hidden", step !== 1);
       document.getElementById("q2").classList.toggle("hidden", step !== 2);
       document.getElementById("q3").classList.toggle("hidden", step !== 3);
-      updateProgress(step);
+      document.getElementById("p1").classList.toggle("active", step >= 1);
+      document.getElementById("p2").classList.toggle("active", step >= 2);
+      document.getElementById("p3").classList.toggle("active", step >= 3);
     }
 
     function showResult() {
+      document.getElementById("heroHead").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("resultView").classList.remove("hidden");
 
@@ -772,28 +727,29 @@
       const money = Math.round((hours * 15000) / 10000);
 
       const p = PROFILES[ans.q1] || PROFILES.all;
-      document.getElementById("resTitle").textContent = p.title.replace("{hours}", hours);
+      document.getElementById("resTitle").innerHTML = p.title.replace("{hours}", hours);
       document.getElementById("resDesc").textContent = p.desc;
       document.getElementById("resHours").innerHTML = `${hours}<span>시간</span>`;
       document.getElementById("resMoney").innerHTML = `${money}<span>만원</span>`;
 
-      const wfWrap = document.getElementById("resWorkflows");
-      wfWrap.innerHTML = "";
-      p.workflows.forEach((w) => {
-        const item = document.createElement("div");
-        item.className = "workflow-item";
-        item.innerHTML = `
+      const wrap = document.getElementById("resWorkflows");
+      wrap.innerHTML = "";
+      p.items.forEach((w) => {
+        const div = document.createElement("div");
+        div.className = "wf-item";
+        div.innerHTML = `
           <span class="wf-num">${w.num}</span>
           <div>
             <div class="wf-name">${w.name}</div>
             <div class="wf-detail">${w.detail}</div>
           </div>
         `;
-        wfWrap.appendChild(item);
+        wrap.appendChild(div);
       });
+      window.scrollTo(0, 0);
     }
 
-    document.querySelectorAll(".tile-btn").forEach((btn) => {
+    document.querySelectorAll(".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const q = btn.dataset.q;
         ans["q" + q] = btn.dataset.val;
@@ -803,10 +759,51 @@
       });
     });
 
+    function copyDiscountCode() {
+      const pill = document.getElementById("codePill");
+      const code = "판도";
+      const onDone = () => {
+        pill.textContent = "판도 · 복사됨 ✓";
+        pill.classList.add("copied");
+        setTimeout(() => {
+          pill.textContent = "판도 · 복사하기";
+          pill.classList.remove("copied");
+        }, 2000);
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try {
+          document.execCommand("copy");
+          onDone();
+        } catch (e) {
+          pill.textContent = "코드: 판도";
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(onDone).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", copyDiscountCode);
+
     document.getElementById("retryBtn").addEventListener("click", () => {
       document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("heroHead").classList.remove("hidden");
       document.getElementById("quizView").classList.remove("hidden");
       showStep(1);
+      window.scrollTo(0, 0);
     });
   </script>
 </body>
