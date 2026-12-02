@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>딸깍 AI 자동화 진단기</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #15171c;
+      --surface-2: #1d2028;
+      --border: #2a2e38;
+      --text: #f5f6f8;
+      --text-muted: #9ca3af;
+      --lime: #39e75f;
+      --lime-dim: rgba(57, 231, 95, 0.14);
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    body {
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--lime);
+      background: var(--lime-dim);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin: 0 0 22px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .step-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      transition: background 0.25s;
+    }
+
+    .step-dot.done {
+      background: var(--lime);
+    }
+
+    .q-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .q-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .opt-btn:hover {
+      border-color: var(--lime);
+    }
+
+    .opt-main {
+      font-size: 15px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .opt-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* Result screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-hero {
+      background: linear-gradient(155deg, rgba(57, 231, 95, 0.16) 0%, #15171c 68%);
+      border-color: rgba(57, 231, 95, 0.35);
+    }
+
+    .res-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+
+    .res-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .metric-k {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--lime);
+    }
+
+    .chapter-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ch-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0c0d10;
+      background: var(--lime);
+      padding: 2px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ch-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ch-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preview-box {
+      background: #0e1014;
+      border: 1px dashed rgba(57, 231, 95, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .cta-card {
+      background: linear-gradient(160deg, #1b2217 0%, #14161b 100%);
+      border: 1px solid var(--lime);
+      text-align: center;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 14px 0;
+    }
+
+    .price-old {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .price-new {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--lime);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0c0d10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .code-val {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+    }
+
+    .copy-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .buy-btn {
+      display: block;
+      width: 100%;
+      background: var(--lime);
+      color: #0b0d0a;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 15px 18px;
+      border-radius: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .retry-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-tag">⚡ 30초 피클AI 자동화 진단</div>
+    <h1>내 반복업무,<br>AI한테 맡기면 한 달에 얼마나 남을까?</h1>
+    <p class="lead">3가지만 누르면 내 상황에 딱 맞는 자동화 루트랑 절약 시간 계산해 드려요.</p>
+
+    <!-- Quiz View -->
+    <div id="quizView" class="card">
+      <div class="step-bar">
+        <div class="step-dot done" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+      </div>
+
+      <div id="qStep1">
+        <div class="q-label">QUESTION 01 / 03</div>
+        <h2 class="q-title">지금 가장 먼저 자동화하고 싶은 건 뭔가요?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="1" data-val="sns">
+            <span class="opt-main">📱 SNS·블로그·쿠팡파트너스 홍보</span>
+            <span class="opt-sub">스레드, 블로그 글쓰기, 상품 링크 홍보까지 자동으로</span>
+          </button>
+          <button class="opt-btn" data-q="1" data-val="seller">
+            <span class="opt-main">📦 상품 소싱·위탁 거래처 발굴</span>
+            <span class="opt-sub">공급업체 찾기, 단가 문의, 위탁 셀러 모집 자동화</span>
+          </button>
+          <button class="opt-btn" data-q="1" data-val="side">
+            <span class="opt-main">🎁 기프티콘 설문·무료 체험단 줍기</span>
+            <span class="opt-sub">공공기관 설문, 쇼핑 체험단 신청 놓치지 않기</span>
+          </button>
+          <button class="opt-btn" data-q="1" data-val="all">
+            <span class="opt-main">🚀 돈 되는 자동화 전부 다 세팅하고 싶어요</span>
+            <span class="opt-sub">SNS 유입부터 부수입까지 한 번에</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="qStep2" class="hidden">
+        <div class="q-label">QUESTION 02 / 03</div>
+        <h2 class="q-title">하루에 글쓰기·검색·신청 같은 반복 작업에 얼마나 쓰세요?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="2" data-val="30">
+            <span class="opt-main">⏱️ 하루 30분 정도</span>
+            <span class="opt-sub">틈틈이 하는데도 은근 귀찮아요</span>
+          </button>
+          <button class="opt-btn" data-q="2" data-val="90">
+            <span class="opt-main">⏳ 하루 1시간 ~ 2시간</span>
+            <span class="opt-sub">퇴근하고 나면 이거 하느라 시간이 다 가요</span>
+          </button>
+          <button class="opt-btn" data-q="2" data-val="180">
+            <span class="opt-main">🔥 하루 3시간 이상</span>
+            <span class="opt-sub">단순 작업 때문에 정작 중요한 일을 못 해요</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="qStep3" class="hidden">
+        <div class="q-label">QUESTION 03 / 03</div>
+        <h2 class="q-title">솔직히 제일 귀찮아서 미루게 되는 순간은?</h2>
+        <div class="opt-list">
+          <button class="opt-btn" data-q="3" data-val="write">
+            <span class="opt-main">✍️ 백지 앞에서 첫 줄 쓰고 말투 맞추기</span>
+          </button>
+          <button class="opt-btn" data-q="3" data-val="search">
+            <span class="opt-main">🔎 조건 맞는 글·거래처·체험단 일일이 찾기</span>
+          </button>
+          <button class="opt-btn" data-q="3" data-val="prompt">
+            <span class="opt-main">🤖 AI 프롬프트 직접 짜기 (매번 실패함)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result View -->
+    <div id="resultView" class="hidden">
+      <div class="card result-hero">
+        <div class="res-badge" id="resBadge">진단 완료</div>
+        <h2 class="res-title" id="resTitle">한 달 45시간을 아낄 수 있어요</h2>
+        <p style="margin:0;font-size:13px;color:#d1d5db;" id="resDesc"></p>
+
+        <div class="metric-grid">
+          <div class="metric-box">
+            <div class="metric-k">월 예상 절약 시간</div>
+            <div class="metric-v" id="resHours">45시간</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">시간 가치 환산 (시급 1.5만)</div>
+            <div class="metric-v" id="resMoney">67.5만 원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px 0;font-size:15px;">📚 지금 당장 써먹을 《딸.깍.》 추천 챕터</h3>
+        <div id="resChapters"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px 0;font-size:15px;">👀 90선 중 1개 핵심 동작 맛보기</h3>
+        <div class="preview-box" id="resPreview"></div>
+      </div>
+
+      <div class="card cta-card">
+        <div style="font-size:12px;font-weight:800;color:var(--amber);">🔥 깜짝 이벤트 · 선착순 30명 50% 할인</div>
+        <h3 style="margin:6px 0 2px 0;font-size:18px;font-weight:900;">복붙 한 번으로 끝내는 《딸.깍.》 90선</h3>
+        <div style="font-size:12px;color:var(--text-muted);">94쪽 완결본 · 계정 보호 안심 설계 적용</div>
+
+        <div class="price-row">
+          <span class="price-old">22,900원</span>
+          <span class="price-new">11,450원</span>
+        </div>
+
+        <div class="code-box">
+          <span style="font-size:13px;color:var(--text-muted);">결제창 할인코드 (길게 눌러 복사)</span>
+          <span class="code-val" style="user-select:text;-webkit-user-select:text;">판도</span>
+        </div>
+
+        <a class="buy-btn" href="https://litt.ly/pando_md_official" target="_blank" rel="noopener">
+          50% 할인가로 90선 바로 받기 →
+        </a>
+        <button class="retry-btn" id="retryBtn">🔄 다시 진단하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ans = { q1: "all", q2: "90", q3: "prompt" };
+
+    const PROFILES = {
+      sns: {
+        badge: "📱 SNS · 콘텐츠 수익화 유형",
+        desc: "내 기존 말투를 학습한 AI가 초안·댓글 타깃까지 먼저 준비해 주고, 승인만 누르면 바로 올라가게 만들 수 있어요.",
+        chapters: [
+          { num: "1장", title: "SNS 자동운영 (스레드·인스타)", desc: "내 말투로 게시글 초안 작성 + 관심사 피드 댓글·리포스트 준비" },
+          { num: "2장", title: "블로그 자동운영", desc: "새 글 주제 발굴부터 내 말투 원문 초안 작성까지" },
+          { num: "3장", title: "쿠팡파트너스 자동 홍보", desc: "약관·공정위 문구 자동 체크 후 SNS 홍보 문구 제작" }
+        ],
+        preview: "📌 1-1 예시: 연결된 내 스레드 최근 글 20개를 읽어 말투·문장 길이·어미를 자동 파악한 뒤, 새 글 초안 1편과 댓글 추천 2건을 '승인 대기' 상태로 미리 올려둡니다. 대괄호를 일일이 고칠 필요 없이 바로 복붙해 실행할 수 있어요."
+      },
+      seller: {
+        badge: "📦 이커머스 · 소싱 자동화 유형",
+        desc: "7년 차 현직 온라인 MD가 실무에서 쓰던 방식 그대로, 공급업체 발굴과 위탁 셀러 모집 문의를 자동으로 정리해 줍니다.",
+        chapters: [
+          { num: "6장", title: "위탁 공급업체 찾아 공급가 받아오기", desc: "제조사·도매처 탐색 후 제안 메일 초안 준비" },
+          { num: "7장", title: "내 상품을 위탁판매해 줄 셀러 찾기", desc: "셀러 리스트업 및 B2B 협업 제안 자동화" },
+          { num: "1장", title: "상품 후기 기반 홍보글 자동 생성", desc: "실제 구매자 후기에서 셀링 포인트 추출" }
+        ],
+        preview: "📌 6장·7장 예시: 내가 원하는 품목과 조건을 말하면, AI가 실제 제조·공급처 연락처를 찾아 단가 문의 메일 초안을 작성해 둡니다. 거래처 답변이 오면 놓치지 않고 팔로업까지 연결해요."
+      },
+      side: {
+        badge: "🎁 부수입 · 체험단 헌터 유형",
+        desc: "매일 검색하고 손으로 신청하던 설문·기프티콘·무료 체험단을 AI가 먼저 훑어서 마감 전에 딱 챙겨줍니다.",
+        chapters: [
+          { num: "8장", title: "기프티콘 주는 공공기관 설문·이벤트", desc: "100% 조회 전용 모드로 마감 임박 이벤트만 쏙 골라오기" },
+          { num: "9장", title: "무료 샘플·쇼핑 체험단 자동 신청", desc: "본인인증 직전 단계까지 자동 준비해 시간 절약" },
+          { num: "5장", title: "커뮤니티 정보 공유·댓글 관리", desc: "계정 보호 모드로 안전하게 활동 기록 쌓기" }
+        ],
+        preview: "📌 8장·9장 예시: 개인정보 안심 잠금 + 조회 전용 설계로, 매일 새로 뜨는 기프티콘 설문과 체험단 목록을 조건별로 추려 보고해 줍니다. 본인인증이 필요한 순간엔 안전하게 멈추고 알려줘요."
+      },
+      all: {
+        badge: "🚀 올인원 자동화 수익러 유형",
+        desc: "SNS 유입부터 블로그·쿠파스·체험단·소싱까지 9개 분야 전체를 피클AI에 얹어 '나만의 1인 자동화 팀'을 굴릴 수 있어요.",
+        chapters: [
+          { num: "1~3장", title: "SNS · 블로그 · 쿠팡파트너스", desc: "유입 채널 자동 운영 + 공정위/약관 안전 체크 포함" },
+          { num: "6~7장", title: "소싱 공급처 & 위탁 셀러 발굴", desc: "MD 실무형 B2B 제안·단가표 확인 자동화" },
+          { num: "8~9장", title: "기프티콘 설문 & 무료 체험단", desc: "틈새 부수입·체험단 놓치지 않고 챙기기" }
+        ],
+        preview: "📌 《딸.깍.》 90선 전체 구조: '계정 보호 모드(초안 승인형)' + '개인정보 안심 잠금'이 90개 프롬프트 전부에 들어가 있어서, 영문 프롬프트 통째로 복사해서 붙여넣기만 하면 내 계정에 맞춰 바로 작동합니다."
+      }
+    };
+
+    function showStep(step) {
+      ["qStep1", "qStep2", "qStep3"].forEach((id, i) => {
+        document.getElementById(id).classList.toggle("hidden", i + 1 !== step);
+      });
+      document.getElementById("dot1").classList.toggle("done", step >= 1);
+      document.getElementById("dot2").classList.toggle("done", step >= 2);
+      document.getElementById("dot3").classList.toggle("done", step >= 3);
+    }
+
+    function showResult() {
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+
+      const p = PROFILES[ans.q1] || PROFILES.all;
+      const dailyMin = Number(ans.q2) || 90;
+      const savedHours = Math.round((dailyMin * 0.75 * 30) / 60);
+      const savedMoney = ((savedHours * 15000) / 10000).toFixed(1);
+
+      document.getElementById("resBadge").textContent = p.badge;
+      document.getElementById("resTitle").textContent = `한 달 약 ${savedHours}시간을 아낄 수 있어요`;
+      document.getElementById("resDesc").textContent = p.desc;
+      document.getElementById("resHours").textContent = `${savedHours}시간`;
+      document.getElementById("resMoney").textContent = `${savedMoney}만 원`;
+
+      const chWrap = document.getElementById("resChapters");
+      chWrap.innerHTML = "";
+      p.chapters.forEach((c) => {
+        const div = document.createElement("div");
+        div.className = "chapter-item";
+        div.innerHTML = `
+          <span class="ch-num">${c.num}</span>
+          <div>
+            <div class="ch-title">${c.title}</div>
+            <div class="ch-desc">${c.desc}</div>
+          </div>
+        `;
+        chWrap.appendChild(div);
+      });
+
+      document.getElementById("resPreview").textContent = p.preview;
+    }
+
+    document.querySelectorAll(".opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.q;
+        ans["q" + q] = btn.dataset.val;
+        if (q === "1") showStep(2);
+        else if (q === "2") showStep(3);
+        else showResult();
+      });
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      showStep(1);
+    });
+  </script>
+</body>
+</html>
