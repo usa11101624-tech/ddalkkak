@@ -46,13 +46,10 @@
   .top-bar {
     position: relative; z-index: 2;
     display: flex; justify-content: space-between; align-items: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.1em;
-    color: #555760; padding-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.12em;
+    color: #6a6d76; padding-bottom: 16px;
     border-bottom: 1.5px solid rgba(20, 21, 24, 0.12);
-    font-weight: 600;
-  }
-  .cut-tag {
-    background: #141518; color: #fff; padding: 5px 14px; border-radius: 99px; font-weight: 700; font-size: 14px;
+    font-weight: 700;
   }
   .content {
     position: relative; z-index: 2; flex: 1;
@@ -164,7 +161,7 @@ function renderFrame(cut, step) {
     const opts = ['쇼핑몰 · 스마트스토어', '콘텐츠 · SNS 운영', '회사 업무 · 기획·보고'];
     return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
-      <div class="top-bar"><span>INDEX 2026</span><span class="cut-tag">01 후킹</span></div>
+      <div class="top-bar"><span>+ INDEX 2026</span><span>30s CHECK +</span></div>
       <div class="content">
         <div class="hook-title">매일 버리는 반복 업무,<br /><span class="or">내 시간 값</span>은 얼마일까?</div>
         <div class="ui-card">
@@ -185,7 +182,7 @@ function renderFrame(cut, step) {
     const opt2 = step >= 2 ? 'orange-active' : '';
     return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
-      <div class="top-bar"><span>CALCULATING</span><span class="cut-tag">02 몰입</span></div>
+      <div class="top-bar"><span>+ INDEX 2026</span><span>CALCULATING</span></div>
       <div class="content">
         <div class="hook-title">하루 딱 <span class="or">1시간</span>만<br />줄여도 1년이면...</div>
         <div class="ui-card">
@@ -203,7 +200,7 @@ function renderFrame(cut, step) {
     const lit = step === 3 ? 'lit' : '';
     return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
-      <div class="top-bar"><span>RESULT REPORT</span><span class="cut-tag">03 충격 숫자</span></div>
+      <div class="top-bar"><span>+ INDEX 2026</span><span>REPORT</span></div>
       <div class="content">
         <div class="ui-card">
           <div class="ui-step">1년 누적 절약 시간</div>
@@ -220,7 +217,7 @@ function renderFrame(cut, step) {
     const arrow = step === 1 ? '→→' : '→';
     return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
-      <div class="top-bar"><span>START NOW</span><span class="cut-tag">04 클릭 유도</span></div>
+      <div class="top-bar"><span>+ INDEX 2026</span><span>AI LAB +</span></div>
       <div class="content">
         <div class="orange-box">
           <div class="o-badge ${badgeCls}">30초 무료 진단</div>
