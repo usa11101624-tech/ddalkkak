@@ -5,11 +5,16 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: #f3efe9;
+    background: #111;
     font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Noto Sans KR', sans-serif;
     overflow: hidden;
   }
-  #stage {
+  #row {
+    display: flex;
+    width: 1920px;
+    height: 640px;
+  }
+  .stage {
     width: 640px;
     height: 640px;
     position: relative;
@@ -20,6 +25,7 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
+    flex-shrink: 0;
   }
   .aura {
     position: absolute; inset: 0; pointer-events: none;
@@ -142,7 +148,6 @@
   }
   .o-btn.pressed {
     background: #141518; color: #ffffff;
-    transform: scale(0.98);
   }
   .foot-bar {
     position: relative; z-index: 2;
@@ -152,13 +157,12 @@
 </style>
 </head>
 <body>
-<div id="stage"></div>
+<div id="row"></div>
 <script>
-window.setFrame = function(cut, step) {
-  const stage = document.getElementById('stage');
+function renderFrame(cut, step) {
   if (cut === 1) {
     const opts = ['쇼핑몰 · 스마트스토어', '콘텐츠 · SNS 운영', '회사 업무 · 기획·보고'];
-    stage.innerHTML = `
+    return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
       <div class="top-bar"><span>INDEX 2026</span><span class="cut-tag">01 후킹</span></div>
       <div class="content">
@@ -173,13 +177,13 @@ window.setFrame = function(cut, step) {
         </div>
       </div>
       <div class="foot-bar"><span>30초 무료 진단</span><span>1 / 3 →</span></div>
-    `;
+    </div>`;
   } else if (cut === 2) {
     const pcts = [0, 38, 72, 100];
     const pct = pcts[step] || 0;
     const opt1 = step === 1 ? 'orange-active' : '';
     const opt2 = step >= 2 ? 'orange-active' : '';
-    stage.innerHTML = `
+    return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
       <div class="top-bar"><span>CALCULATING</span><span class="cut-tag">02 몰입</span></div>
       <div class="content">
@@ -192,12 +196,12 @@ window.setFrame = function(cut, step) {
         </div>
       </div>
       <div class="foot-bar"><span>연간 손실 시간 계산 중</span><span>${pct}%</span></div>
-    `;
+    </div>`;
   } else if (cut === 3) {
     const hours = [0, 136, 272, 408][step] || 0;
     const days = [0, 6, 11, 17][step] || 0;
     const lit = step === 3 ? 'lit' : '';
-    stage.innerHTML = `
+    return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
       <div class="top-bar"><span>RESULT REPORT</span><span class="cut-tag">03 충격 숫자</span></div>
       <div class="content">
@@ -209,12 +213,12 @@ window.setFrame = function(cut, step) {
         </div>
       </div>
       <div class="foot-bar"><span>개인정보 입력 없음</span><span>결과 즉시 확인</span></div>
-    `;
-  } else if (cut === 4) {
+    </div>`;
+  } else {
     const btnCls = step === 1 ? 'pressed' : '';
     const badgeCls = step === 2 ? 'lit' : '';
     const arrow = step === 1 ? '→→' : '→';
-    stage.innerHTML = `
+    return `<div class="stage">
       <div class="aura"></div><div class="grain"></div><div class="arc"></div>
       <div class="top-bar"><span>START NOW</span><span class="cut-tag">04 클릭 유도</span></div>
       <div class="content">
@@ -226,10 +230,22 @@ window.setFrame = function(cut, step) {
         </div>
       </div>
       <div class="foot-bar"><span>INDEX 2026</span><span>CLICK</span></div>
-    `;
+    </div>`;
   }
+}
+
+const rows = [
+  [[1,0],[1,1],[1,2]],
+  [[2,0],[2,1],[2,2]],
+  [[2,3],[3,0],[3,1]],
+  [[3,2],[3,3],[4,0]],
+  [[4,1],[4,2]]
+];
+window.showRow = function(idx) {
+  document.getElementById('row').innerHTML = rows[idx].map(([c, s]) => renderFrame(c, s)).join('');
+  return idx;
 };
-window.setFrame(1, 0);
+window.showRow(0);
 </script>
 </body>
 </html>
