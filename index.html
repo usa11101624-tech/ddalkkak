@@ -67,7 +67,7 @@
       z-index: 1;
       max-width: 440px;
       margin: 0 auto;
-      padding: 22px 18px calc(44px + env(safe-area-inset-bottom));
+      padding: 20px 18px calc(44px + env(safe-area-inset-bottom));
     }
 
     .top-meta {
@@ -80,7 +80,7 @@
       color: var(--ink-sub);
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-head {
@@ -106,13 +106,33 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.65);
       border: 1px solid rgba(20, 21, 24, 0.13);
       border-radius: 18px;
       padding: 22px 18px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       margin-bottom: 12px;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-sub);
+      cursor: pointer;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .progress-bar {
@@ -138,7 +158,6 @@
       font-size: 10.5px;
       letter-spacing: 0.1em;
       color: var(--ink-sub);
-      margin-bottom: 6px;
     }
 
     .q-title {
@@ -157,7 +176,7 @@
     .opt-btn {
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(20, 21, 24, 0.14);
       border-radius: 14px;
       padding: 16px 16px;
@@ -220,7 +239,6 @@
       margin-bottom: 14px;
     }
 
-    /* Hook 1: Loss aversion KPI */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -229,7 +247,7 @@
     }
 
     .kpi {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 13px;
@@ -266,9 +284,8 @@
       text-align: center;
     }
 
-    /* Hook 2: Real sample preview */
     .sample-card {
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.6);
       border: 1px solid rgba(20, 21, 24, 0.13);
       border-radius: 16px;
       padding: 16px;
@@ -295,12 +312,11 @@
       line-height: 1.5;
     }
 
-    /* Hook 3: Privacy + Safety */
     .shield-card {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      background: rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.52);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 14px 16px;
@@ -319,9 +335,8 @@
       line-height: 1.45;
     }
 
-    /* Offer Card */
     .offer-card {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(20, 21, 24, 0.18);
       border-radius: 20px;
       overflow: hidden;
@@ -484,6 +499,11 @@
 
     <!-- Quiz View -->
     <div id="quizView" class="card">
+      <div class="step-header">
+        <button type="button" class="back-btn hidden" id="uiBackBtn">← 이전 질문</button>
+        <span class="eyebrow" id="stepCounter">01 / 03</span>
+      </div>
+
       <div class="progress-bar">
         <div class="progress-seg active" id="p1"></div>
         <div class="progress-seg" id="p2"></div>
@@ -491,7 +511,6 @@
       </div>
 
       <div id="q1">
-        <div class="eyebrow">01 / 03</div>
         <h2 class="q-title">제일 귀찮아서 AI 시키고 싶은 건?</h2>
         <div class="opt-list">
           <button class="opt-btn" data-q="1" data-val="sns">
@@ -526,7 +545,6 @@
       </div>
 
       <div id="q2" class="hidden">
-        <div class="eyebrow">02 / 03</div>
         <h2 class="q-title">하루에 이런 작업 몇 시간 하세요?</h2>
         <div class="opt-list">
           <button class="opt-btn" data-q="2" data-val="30">
@@ -554,7 +572,6 @@
       </div>
 
       <div id="q3" class="hidden">
-        <div class="eyebrow">03 / 03</div>
         <h2 class="q-title">AI 쓰려다 포기한 이유는?</h2>
         <div class="opt-list">
           <button class="opt-btn" data-q="3" data-val="prompt">
@@ -585,7 +602,7 @@
     <!-- Result View -->
     <div id="resultView" class="hidden">
       <div class="card">
-        <div class="eyebrow">DIAGNOSIS RESULT</div>
+        <div class="eyebrow" style="margin-bottom:6px;">DIAGNOSIS RESULT</div>
         <div class="res-h" id="resTitle">한 달 약 34시간을 아낄 수 있어요</div>
         <div class="res-p" id="resDesc"></div>
 
@@ -600,18 +617,15 @@
           </div>
         </div>
 
-        <!-- Hook 1: Yearly loss -->
         <div class="year-hook" id="yearHook">1년이면 총 408시간(17일)을 아낄 수 있어요</div>
       </div>
 
-      <!-- Hook 2: Concrete preview -->
       <div class="sample-card">
         <div class="sample-tag">PREVIEW · 내 유형 맞춤 자동화 1개</div>
         <div class="sample-title" id="sampleTitle">내 말투 그대로 스레드·블로그 초안 자동 작성</div>
-        <div class="sample-body" id="sampleBody">기존에 내가 쓴 글 20개를 읽고 말투를 맞춘 뒤, 새 글 초안이랑 댓글 추천까지 먼저 올려 둡니다. 확인 후 올리기만 하면 끝나요.</div>
+        <div class="sample-body" id="sampleBody">기존에 내가 쓴 글 20개를 읽고 말투를 맞춘 뒤, 새 글 초안이랑 댓글 추천까지 미리 준비해 둡니다.</div>
       </div>
 
-      <!-- Hook 3: Privacy & Safety -->
       <div class="shield-card">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="1.35" style="flex-shrink:0;margin-top:2px;">
           <rect x="5" y="11" width="14" height="10" rx="2"/>
@@ -624,7 +638,6 @@
         </div>
       </div>
 
-      <!-- CTA -->
       <div class="offer-card">
         <div class="offer-body">
           <span class="pill-tag">KR EDITION · 선착순 30명 반값</span>
@@ -662,6 +675,7 @@
   </div>
 
   <script>
+    let currentStep = 1;
     const ans = { q1: "all", q2: "90", q3: "prompt" };
 
     const SAMPLES = {
@@ -687,16 +701,42 @@
       }
     };
 
-    function showStep(step) {
+    // Initialize History State for Android Back Button Prevention
+    try {
+      if (!history.state || history.state.step !== 1) {
+        history.replaceState({ step: 1 }, "");
+      }
+    } catch (e) {}
+
+    function renderStep(step) {
+      currentStep = step;
       document.getElementById("q1").classList.toggle("hidden", step !== 1);
       document.getElementById("q2").classList.toggle("hidden", step !== 2);
       document.getElementById("q3").classList.toggle("hidden", step !== 3);
       document.getElementById("p1").classList.toggle("active", step >= 1);
       document.getElementById("p2").classList.toggle("active", step >= 2);
       document.getElementById("p3").classList.toggle("active", step >= 3);
+
+      const uiBack = document.getElementById("uiBackBtn");
+      const counter = document.getElementById("stepCounter");
+      if (uiBack) uiBack.classList.toggle("hidden", step === 1);
+      if (counter) counter.textContent = `0${step} / 03`;
+
+      document.getElementById("heroHead").classList.remove("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("resultView").classList.add("hidden");
+      window.scrollTo(0, 0);
     }
 
-    function showResult() {
+    function goToStep(step, push = true) {
+      if (push) {
+        try { history.pushState({ step: step }, ""); } catch (e) {}
+      }
+      renderStep(step);
+    }
+
+    function renderResult() {
+      currentStep = 4;
       document.getElementById("heroHead").classList.add("hidden");
       document.getElementById("quizView").classList.add("hidden");
       document.getElementById("resultView").classList.remove("hidden");
@@ -718,14 +758,37 @@
       window.scrollTo(0, 0);
     }
 
+    function showResult(push = true) {
+      if (push) {
+        try { history.pushState({ step: 4 }, ""); } catch (e) {}
+      }
+      renderResult();
+    }
+
+    // Android Hardware & Browser Gesture Back Handler
+    window.addEventListener("popstate", (e) => {
+      const stateStep = e.state ? e.state.step : 1;
+      if (stateStep >= 1 && stateStep <= 3) {
+        renderStep(stateStep);
+      } else if (stateStep === 4) {
+        renderResult();
+      } else {
+        renderStep(1);
+      }
+    });
+
     document.querySelectorAll(".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const q = btn.dataset.q;
         ans["q" + q] = btn.dataset.val;
-        if (q === "1") showStep(2);
-        else if (q === "2") showStep(3);
+        if (q === "1") goToStep(2);
+        else if (q === "2") goToStep(3);
         else showResult();
       });
+    });
+
+    document.getElementById("uiBackBtn").addEventListener("click", () => {
+      history.back();
     });
 
     function copyDiscountCode() {
@@ -766,11 +829,7 @@
     document.getElementById("copyBtn").addEventListener("click", copyDiscountCode);
 
     document.getElementById("retryBtn").addEventListener("click", () => {
-      document.getElementById("resultView").classList.add("hidden");
-      document.getElementById("heroHead").classList.remove("hidden");
-      document.getElementById("quizView").classList.remove("hidden");
-      showStep(1);
-      window.scrollTo(0, 0);
+      goToStep(1);
     });
   </script>
 </body>
