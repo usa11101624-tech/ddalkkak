@@ -336,10 +336,11 @@
     }
 
     .offer-card {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(20, 21, 24, 0.18);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(20, 21, 24, 0.16);
       border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 16px 36px rgba(20, 21, 24, 0.08);
     }
 
     .offer-body {
@@ -348,18 +349,21 @@
 
     .pill-tag {
       display: inline-block;
-      border: 1px solid var(--ink);
+      background: #ffede8;
+      color: #ff3e17;
+      border: 1px solid #ff3e17;
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 11px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.06em;
       margin-bottom: 10px;
     }
 
     .offer-title {
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 850;
       letter-spacing: -0.025em;
       margin-bottom: 4px;
     }
@@ -374,17 +378,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
-      background: rgba(20, 21, 24, 0.04);
-      border: 1px solid var(--line);
+      padding: 13px 15px;
+      background: #fff3f0;
+      border: 1px solid rgba(255, 62, 23, 0.3);
       border-radius: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .price-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      color: var(--ink-sub);
+      font-weight: 700;
+      color: #ff3e17;
     }
 
     .price-nums {
@@ -403,9 +408,9 @@
 
     .new-p {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--ink);
+      font-size: 21px;
+      font-weight: 850;
+      color: #ff3e17;
     }
 
     .code-btn {
@@ -415,9 +420,9 @@
       align-items: center;
       padding: 11px 14px;
       background: #ffffff;
-      border: 1px dashed rgba(20, 21, 24, 0.35);
+      border: 1.5px dashed #ff3e17;
       border-radius: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       font-size: 12.5px;
       color: var(--ink-sub);
       cursor: pointer;
@@ -425,15 +430,17 @@
 
     .code-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      color: var(--ink);
-      background: rgba(243, 170, 146, 0.42);
-      padding: 4px 10px;
-      border-radius: 6px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #ff3e17;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
     }
 
     .code-pill.copied {
-      background: rgba(173, 214, 198, 0.75);
+      background: #141518;
+      color: #ffffff;
     }
 
     .pay-tip {
@@ -447,13 +454,14 @@
       display: block;
       width: 100%;
       text-align: center;
-      background: var(--ink);
-      color: #f3efe9;
+      background: #ff3e17;
+      color: #ffffff;
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 15px;
-      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 15.5px;
+      border-radius: 13px;
+      box-shadow: 0 8px 20px rgba(255, 62, 23, 0.25);
     }
 
     .retry-btn {
