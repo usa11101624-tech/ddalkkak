@@ -98,6 +98,49 @@
       margin-bottom: 18px;
     }
 
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(20, 21, 24, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(20, 21, 24, 0.04);
+    }
+
+    .share-btn:active {
+      transform: scale(0.96);
+      background: #141518;
+      color: #fff;
+      border-color: #141518;
+    }
+
+    .share-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .share-btn.copied {
+      background: #ff3e17;
+      color: #fff;
+      border-color: #ff3e17;
+    }
+
     .hero-head {
       margin-bottom: 20px;
     }
@@ -512,7 +555,14 @@
     <div class="top-meta">
       <span>+ INDEX 2026</span>
       <span>30s CHECK</span>
-      <span>AI LAB +</span>
+      <button type="button" class="share-btn" id="topShareBtn" aria-label="링크 공유하기">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+        <span id="shareBtnText">공유</span>
+      </button>
     </div>
 
     <div class="hero-head" id="heroHead">
@@ -850,6 +900,64 @@
     }
 
     document.getElementById("copyBtn").addEventListener("click", copyDiscountCode);
+
+    function sharePageUrl() {
+      const btn = document.getElementById("topShareBtn");
+      const txt = document.getElementById("shareBtnText");
+      const url = "https://usa11101624-tech.github.io/ddalkkak/";
+      const title = "내가 버리는 시간, 1년에 며칠일까? · 30초 AI 시간 진단";
+      
+      const onCopied = () => {
+        btn.classList.add("copied");
+        txt.textContent = "복사됨 ✓";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          txt.textContent = "공유";
+        }, 2000);
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try {
+          document.execCommand("copy");
+          onCopied();
+        } catch (e) {
+          prompt("아래 링크를 복사해 주세요:", url);
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+        navigator.share({
+          title: title,
+          text: "내 직무와 반복 업무만 고르면 아끼는 시간과 맞춤 AI 자동화를 30초 만에 계산해요.",
+          url: url
+        }).catch((err) => {
+          if (err.name !== 'AbortError') {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(onCopied).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          }
+        });
+      } else {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(onCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+    }
+
+    document.getElementById("topShareBtn").addEventListener("click", sharePageUrl);
 
     document.getElementById("retryBtn").addEventListener("click", () => {
       goToStep(1);
