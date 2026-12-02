@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 640px;
+      height: 640px;
+      background: #f3efe9;
+      color: #141518;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+      position: relative;
+      overflow: hidden;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 16%, rgba(243, 170, 146, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 86% 22%, rgba(173, 214, 198, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 22% 84%, rgba(176, 206, 232, 0.5) 0%, transparent 52%);
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 0);
+      background-size: 4px 4px;
+      opacity: 0.5;
+    }
+    .arc {
+      position: absolute;
+      top: -120px;
+      right: -90px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 21, 24, 0.15);
+      pointer-events: none;
+    }
+    .top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: #555760;
+      border-bottom: 1px solid rgba(20, 21, 24, 0.15);
+      padding-bottom: 16px;
+    }
+    .mid {
+      position: relative;
+      z-index: 1;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 21, 24, 0.15);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+    .kpi-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #555760;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 44px;
+      font-weight: 850;
+      color: #141518;
+      line-height: 1;
+    }
+    .kpi-val span {
+      font-size: 20px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .banner {
+      background: #141518;
+      color: #f3efe9;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .b-txt {
+      font-size: 16px;
+      color: #d1cabe;
+      font-weight: 500;
+    }
+    .b-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 850;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .sub-notice {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #555760;
+      text-align: center;
+      font-weight: 500;
+    }
+    .bot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #555760;
+      letter-spacing: 0.12em;
+      border-top: 1px solid rgba(20, 21, 24, 0.12);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="aura"></div>
+  <div class="grain"></div>
+  <div class="arc"></div>
+
+  <div class="top">
+    <span>+ INDEX 2026</span>
+    <span>SAVED TIME</span>
+    <span>ANALYSIS +</span>
+  </div>
+
+  <div class="mid">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-lbl">한 달 절약 시간</div>
+        <div class="kpi-val">34<span>시간</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">돈으로 환산하면</div>
+        <div class="kpi-val">51<span>만원</span></div>
+      </div>
+    </div>
+
+    <div class="banner">
+      <span class="b-txt">1년이면 무려 통째로</span>
+      <span class="b-big">408시간 (17일)</span>
+    </div>
+
+    <div class="sub-notice">
+      단순 노동을 AI에게 넘겼을 때 생기는 내 자유 시간
+    </div>
+  </div>
+
+  <div class="bot">
+    <span>LOSS AVERSION METRIC</span>
+    <span>02 / 03</span>
+  </div>
+</body>
+</html>
